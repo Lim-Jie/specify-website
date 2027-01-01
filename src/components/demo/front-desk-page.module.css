@@ -1,0 +1,161 @@
+.page {
+  --page-scroll: 10px;
+  position: absolute;
+  inset: 40px 3px -10px;
+  padding: 24px 57px 0;
+  background: #fff;
+  font-family: var(--font-front-desk);
+  transform: translateY(calc(var(--page-scroll) * -1));
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.35px;
+}
+
+.actions {
+  position: absolute;
+  top: 24px;
+  right: 57px;
+  display: flex;
+  gap: 8px;
+}
+
+.action {
+  padding: 8px 15px;
+  background: #1a4f9c;
+  color: #fff;
+  font-weight: 500;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.shortcut {
+  position: relative;
+  height: 92px;
+  padding: 16px 16px 0 48px;
+  border: 1px solid #e4e4e7;
+  color: #71717a;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.shortcutIcon {
+  position: absolute;
+  top: 35px;
+  left: 16px;
+}
+
+.shortcutTitle {
+  display: block;
+  margin-bottom: 2px;
+  color: #18181b;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.registrations {
+  margin-top: 16px;
+  border: 1px solid #e4e4e7;
+}
+
+.registrationsTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 20px 20px 0;
+  font-weight: 600;
+}
+
+.infoIcon {
+  color: #a1a1aa;
+}
+
+.period {
+  padding: 2px 20px 16px;
+  color: #71717a;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.total {
+  padding: 0 20px;
+  color: #71717a;
+  font-size: 13px;
+  line-height: 32px;
+}
+
+.count {
+  margin-right: 8px;
+  color: #18181b;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.56px;
+  vertical-align: -1px;
+}
+
+.chart {
+  position: relative;
+  height: 240px;
+  margin: 15px 48px 0 94px;
+  border-top: 1px solid #e4e4e7;
+}
+
+.axisLabel {
+  position: absolute;
+  top: -10px;
+  left: -26px;
+  color: #71717a;
+  font-size: 13px;
+}
+
+.developerPointer {
+  position: absolute;
+  top: 241px;
+  left: calc(50% - 1.8px);
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+}
+
+@container stage (width <= 860px) {
+  .page {
+    padding-inline: 33px;
+  }
+
+  .actions {
+    right: 33px;
+  }
+
+  .shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shortcut:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@container stage (width <= 350px) {
+  .page {
+    --page-scroll: 0px;
+    padding: 16px 9px 0;
+  }
+
+  .title {
+    line-height: 28px;
+  }
+
+  .actions,
+  .shortcuts,
+  .registrations,
+  .developerPointer {
+    display: none;
+  }
+}

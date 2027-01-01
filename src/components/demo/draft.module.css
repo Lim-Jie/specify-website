@@ -1,0 +1,86 @@
+.draft {
+  position: absolute;
+  inset: 18px 8px auto 81px;
+  height: 124px;
+  border-bottom: 1px solid #2e2e2e;
+}
+
+.hover {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 72px;
+  border-radius: 16px;
+  background: #272727;
+  opacity: 0;
+}
+
+.picture {
+  --thumbnail-top: 5px;
+  --thumbnail-scale: 0.178;
+  position: absolute;
+  top: 11px;
+  left: 6px;
+  width: 64px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #272727;
+}
+
+.title {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  left: 82px;
+  font-weight: 600;
+}
+
+.link {
+  display: block;
+  margin-top: 1px;
+  color: #9c9c9c;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.button {
+  position: absolute;
+  top: 75px;
+  width: calc(50% - 3px);
+  border-radius: 14px;
+  font-weight: 600;
+  line-height: 40px;
+  text-align: center;
+}
+
+.discard {
+  composes: button;
+  left: 0;
+  background: #272727;
+}
+
+.accept {
+  composes: button;
+  right: 0;
+  background: #f5f5f5;
+  color: #161616;
+}
+
+@container stage (width <= 350px) {
+  .draft {
+    height: 145px;
+  }
+
+  .hover {
+    height: 92px;
+  }
+
+  .picture {
+    --thumbnail-section-top: 96px;
+  }
+
+  .button {
+    top: 96px;
+  }
+}
