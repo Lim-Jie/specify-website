@@ -10,10 +10,6 @@ export async function DevelopmentHtml() {
   const html = await readFile(file, "utf8").catch(() => undefined);
   if (!html) return null;
   return (
-    <div
-      hidden
-      suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />
   );
 }

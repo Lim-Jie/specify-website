@@ -58,7 +58,7 @@ The setup snippets come from the READMEs of `packages/assistant` and `packages/m
 | `SPECIFY_DIR`  | `pnpm dev` only | The folder of the product, `../specify` by default.                              |
 | `SPECIFY_PORT` | `pnpm dev` only | The port at which the product is looked for, 3100 by default.                    |
 
-In development `PRODUCT_URL` is `http://localhost:3100` by default. A production build without it prints a warning, and `/login` then leads nowhere. Copy `.env.example` to `.env.local` to set the first two on your computer.
+In development `PRODUCT_URL` is `http://localhost:3100` by default. A production build without it prints a warning, and `/login` then leads nowhere. `.env.example` shows how to set the first two on your computer.
 
 ## Deploy it
 
