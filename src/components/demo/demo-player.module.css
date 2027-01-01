@@ -6,24 +6,20 @@
 
 /*
  * As wide as it can be with the whole window on the first screen, but never
- * under 720px, where its text would be too small. The space taken is the text
- * above the window and a margin below it, and the window is 1.6 times as wide
- * as it is high.
+ * under 720px, where its text would be too small. The space taken is the
+ * navigation bar, the headline with the air around it, and a margin below the
+ * window. The window is 1.6 times as wide as it is high.
  */
 @media (min-width: 900px) {
   .player {
-    --space-taken: 268px;
+    --space-taken: calc(
+      72px + var(--spacing-hero-above) + var(--headline-height) +
+        var(--spacing-hero-below) + 28px
+    );
     --fitting-width: max(720px, (100svh - var(--space-taken)) * 1.6);
     max-width: min(1100px, var(--fitting-width));
     /* Whole pixels in both directions, or a dark line shows beside the sheet. */
     max-width: min(1100px, round(down, var(--fitting-width), 16px));
-  }
-}
-
-/* The same query as the "tall" variant in globals.css, which adds space above. */
-@media (min-width: 900px) and (min-height: 1000px) {
-  .player {
-    --space-taken: 304px;
   }
 }
 

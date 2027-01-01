@@ -33,7 +33,7 @@
     0 18px 50px -12px rgb(0 0 0 / 0.3);
 }
 
-@media (max-width: 1239px), (max-height: 860px) {
+@media (max-width: 1239px), (max-height: 1040px) {
   .window {
     --stage-width: 1100;
     --stage-height: 688;

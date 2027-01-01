@@ -70,10 +70,12 @@
   --text-step: 21px;
   --text-feature: clamp(22px, 2.3vw, 27px);
   --text-section: clamp(31px, 4.2vw, 48px);
-  --text-hero: clamp(35px, 4.2vw, 52px);
+  --text-hero: clamp(35px, 5vw, 58px);
   --text-closing: clamp(34px, 5.6vw, 68px);
 
   --spacing-band: clamp(64px, 9vw, 120px);
+  --spacing-hero-above: clamp(28px, 5vw, 68px);
+  --spacing-hero-below: clamp(32px, 4.5vw, 60px);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -90,8 +92,25 @@
   }
 }
 
-/* Large screens have room to set the first screen wider apart. */
-@custom-variant tall (@media (width >= 900px) and (height >= 1000px));
+/* Small laptops: a headline of two lines and less air leave room for the demo. */
+@custom-variant short (@media (width >= 900px) and (height < 880px));
+
+/*
+ * The first screen. The demo takes the height that the navigation bar and the
+ * headline leave, see demo-player.module.css.
+ */
+:root {
+  --headline-height: calc(3 * 1.05 * var(--text-hero));
+
+  @variant short {
+    --spacing-hero-above: 5.5svh;
+    --spacing-hero-below: 5.5svh;
+    /* As large as two lines beside the sentence can be. */
+    --text-hero: clamp(35px, (100vw - 510px) / 12.8, 55px);
+    /* The sentence and the button, which are higher than two lines. */
+    --headline-height: 121px;
+  }
+}
 
 @layer base {
   :root {

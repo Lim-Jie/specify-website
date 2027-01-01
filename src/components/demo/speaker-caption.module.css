@@ -1,6 +1,7 @@
 .place {
   position: absolute;
-  inset: 0 auto -20px -24px;
+  /* Mostly beside the window, and never closer to the edge of the screen than 12px. */
+  inset: 0 auto -20px max(-130px, (100% - 100vw) / 2 + 12px);
   display: flex;
   align-items: end;
   pointer-events: none;
@@ -72,12 +73,6 @@
   }
   to {
     transform: scaleY(1);
-  }
-}
-
-@media (max-width: 1239px), (max-height: 860px) {
-  .place {
-    left: -10px;
   }
 }
 
