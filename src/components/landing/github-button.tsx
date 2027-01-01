@@ -4,19 +4,16 @@ import { links } from "@/lib/links";
 
 export async function GitHubButton() {
   const stars = await getStarCount();
-  const label =
-    stars === undefined
-      ? "GitHub"
-      : `GitHub, ${stars} ${stars === 1 ? "star" : "stars"}`;
 
   return (
-    <ButtonLink variant="outline" href={links.repository} aria-label={label}>
+    <ButtonLink variant="outline" href={links.repository}>
       <GitHubMark />
-      <span className="ml-2 max-xs:hidden">GitHub</span>
+      <span className="ml-2 max-xs:sr-only">GitHub</span>
       {stars !== undefined && (
         <span className="ml-2.5 flex h-4 w-[62px] shrink-0 items-center justify-center gap-1.5 border-l border-line pl-3 xs:ml-3">
           <Star />
           <span className="tabular-nums">{formatStarCount(stars)}</span>
+          <span className="sr-only">{stars === 1 ? "star" : "stars"}</span>
         </span>
       )}
     </ButtonLink>
