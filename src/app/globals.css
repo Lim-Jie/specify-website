@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
-/* Arial in the measures of the page's font, so nothing moves when that arrives. */
+/*
+ * Arial in the measures of the page's font, so nothing moves when that arrives.
+ * The sizes are chosen so that the first screen breaks its lines the same way.
+ */
 @font-face {
   font-family: "Page Fallback";
   src: local("Arial"), local("Liberation Sans");
-  size-adjust: 98%;
-  ascent-override: 102%;
-  descent-override: 31%;
+  size-adjust: 100%;
+  ascent-override: 100%;
+  descent-override: 30.4%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "Page Fallback";
   font-weight: 600 700;
   src: local("Arial Bold"), local("Liberation Sans Bold");
-  size-adjust: 96%;
-  ascent-override: 104%;
-  descent-override: 31.5%;
+  size-adjust: 95.6%;
+  ascent-override: 104.4%;
+  descent-override: 31.6%;
   line-gap-override: 0%;
 }
 

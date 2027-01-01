@@ -6,7 +6,8 @@ export function DemoSection() {
     <section id="demo" className="page-width pb-5">
       <div className={`mb-3 items-baseline gap-y-1 tall:mb-5 ${headlineGrid}`}>
         <h2 className="text-demo">Speak to your software.</h2>
-        <p className="text-small leading-normal text-pretty text-muted lg:text-body">
+        {/* It fits on one line from 386px. The fallback font would break it there. */}
+        <p className="text-small leading-normal text-pretty text-muted min-[386px]:whitespace-nowrap lg:text-body">
           Describe a change. See it happen. Refine it together.
         </p>
       </div>
