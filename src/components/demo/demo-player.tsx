@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./demo-player.module.css";
+import { GroundGlow } from "./ground-glow";
 
 /** Plays by itself, and stands still while it is paused or cannot be seen. */
 export function DemoPlayer({ children }: { children: ReactNode }) {
@@ -13,11 +14,18 @@ export function DemoPlayer({ children }: { children: ReactNode }) {
     if (!player.current) return;
     let onScreen = true;
     const update = () => setInSight(onScreen && !document.hidden);
-    const observer = new IntersectionObserver((entries) => {
-      onScreen = entries.at(-1)?.isIntersecting ?? true;
-      update();
-    });
-    observer.observe(player.current);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        onScreen = entries.at(-1)?.isIntersecting ?? true;
+        update();
+      },
+      // Everything below the upper edge of the screen counts as in sight.
+      { rootMargin: "-1px 0px 100% 0px" },
+    );
+    // The demo can stay on the screen with the next section in front of it.
+    observer.observe(
+      document.querySelector("[data-covers-demo]") ?? player.current,
+    );
     document.addEventListener("visibilitychange", update);
     return () => {
       observer.disconnect();
@@ -31,6 +39,7 @@ export function DemoPlayer({ children }: { children: ReactNode }) {
       className={styles.player}
       data-paused={pausedByVisitor || !inSight || undefined}
     >
+      <GroundGlow />
       {children}
       <button
         type="button"

@@ -26,6 +26,8 @@ export default function config(phase: string): NextConfig {
 
   return {
     poweredByHeader: false,
+    // Its round button covers the corner of the page.
+    devIndicators: false,
     // Fixed at build time, so the hourly renewal of the page cannot lose it.
     env: { SITE_URL: readAddress("SITE_URL") },
     // Keeps `next dev` from writing an AGENTS.md into the repository.

@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 const outline = "fill-none stroke-drawing stroke-[1.25]";
 const placeholder = "fill-line";
-const accentLine = "fill-none stroke-link stroke-2";
-const accentBlock = "fill-action";
+const accentLine = "fill-none stroke-brand stroke-2";
+const accentBlock = "fill-brand";
 const label = "fill-ink text-base";
 const code = "fill-ink font-mono text-small";
 
@@ -12,7 +12,7 @@ function Drawing({ children }: { children: ReactNode }) {
     <svg
       viewBox="0 0 400 200"
       aria-hidden="true"
-      className="m-auto block w-full max-w-[440px] overflow-visible px-2 pt-6 pb-2 sm:px-5 sm:pt-7.5 sm:pb-2.5"
+      className="m-auto block w-full max-w-[440px] overflow-visible px-2 pt-6 pb-2 sm:px-5 sm:pt-7.5 sm:pb-2.5 fits:min-h-0 fits:max-w-[500px] fits:flex-1 fits:pt-[clamp(16px,3svh,30px)]"
     >
       {children}
     </svg>
@@ -62,7 +62,7 @@ export function ProposalDrawing() {
         rx="6"
       />
       <text
-        className="fill-white text-base font-semibold"
+        className="fill-on-brand text-label font-semibold"
         x="106"
         y="155"
         textAnchor="middle"

@@ -12,5 +12,3 @@ export const spokenLines = {
 };
 
 export const answer = "Let me look.";
-
-export const speaker = { name: "Maya", role: "manager" };

@@ -43,6 +43,8 @@
 .comparison {
   position: absolute;
   inset: 75px 20px auto;
+  /* Ends behind the footer, or a line of it shows under that when scaled. */
+  max-height: calc(100% - 85px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
