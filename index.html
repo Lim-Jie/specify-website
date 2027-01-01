@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specify: the modern collaborative tool for software development</title>
+<meta name="description" content="Collaboratively visualize and specify changes to existing software before implementation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Specify">
+<meta property="og:title" content="The modern collaborative tool for software development.">
+<meta property="og:description" content="Collaboratively visualize and specify changes to existing software before implementation.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b0b0b);--soft:light-dark(#f6f6f6,#141414);--ink:light-dark(#191919,#ededed);--mute:light-dark(#5e5e5e,#a6a6a6);--line:light-dark(#dedede,#2c2c2c);--draw:light-dark(#9b9b9b,#6d6d6d);
+--link:light-dark(#00598c,#7cc0ea);--fill:light-dark(#00598c,#1a7ab3);--sheet:light-dark(#00598c,#00436a);--grid:rgb(255 255 255/.07);--hot:#c8401c;
+--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,ul,ol,pre,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:650;letter-spacing:-.032em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(35px,5vw,58px)}h2{font-size:clamp(31px,4.2vw,48px)}
+h3{font-size:22px;font-weight:650;letter-spacing:-.018em;line-height:1.2}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:5px}
+.sheet :focus-visible{outline-color:#fff}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(64px,9vw,120px)}
+.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:46ch;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-size:16px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--draw)}
+.btn.main{background:var(--fill);border-color:var(--fill);color:#fff}.btn.main:hover{background:#004a75;border-color:#004a75}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* nav */
+nav{display:flex;align-items:center;gap:28px;height:72px;font-size:16px}
+nav a{text-decoration:none}nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em;margin-inline-end:auto;padding-block:8px}
+nav .brand svg{width:28px;height:28px}nav .in{color:var(--mute);padding-block:10px}nav .in:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding-inline:16px}
+
+/* hero */
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 64px;align-items:end;padding-block:clamp(36px,5vw,68px) clamp(36px,4.5vw,60px)}
+.top .row{margin-top:24px}
+.sheet{background-color:var(--sheet);color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;background-position:center top}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 72px;padding-top:clamp(28px,4vw,56px)}
+.app{color-scheme:light;background:#fff;color:#191919;font-size:15px;line-height:1.4}
+.stage .app{border-radius:10px 10px 0 0;padding-bottom:30px}
+.bar{display:flex;align-items:center;gap:20px;padding:14px 22px;border-bottom:1px solid #e6e6e6}
+.bar b{font-size:16px;letter-spacing:-.01em;margin-inline-end:auto}.bar span{color:#666}
+.pad{padding:22px 22px 0}
+.app h4{margin:0 0 16px;font-size:23px;font-weight:650;letter-spacing:-.02em}
+.chg{position:relative}
+.chg::before{content:"";position:absolute;inset:-7px;pointer-events:none;--c:#00598c;
+background:linear-gradient(var(--c),var(--c)) 0 0/16px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 16px,linear-gradient(var(--c),var(--c)) 100% 0/16px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 16px,linear-gradient(var(--c),var(--c)) 0 100%/16px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 16px,linear-gradient(var(--c),var(--c)) 100% 100%/16px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 16px;background-repeat:no-repeat}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#eaf3f9;border-radius:6px;padding:18px 20px;margin-bottom:34px}
+.next div{flex:1 1 190px}.next small{display:block;font-size:14px;color:#3f5a6b}.next strong{font-size:21px;letter-spacing:-.015em;line-height:1.25}
+.pill{background:var(--hot);color:#fff;border-radius:6px;padding:10px 18px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.days b{display:block;font-weight:600;padding-bottom:8px}.days i{display:block;font-style:normal;border:1px solid #dcdcdc;border-radius:5px;text-align:center;padding:9px 2px;margin-bottom:8px}
+.days i.off{color:#a3a3a3;background:#f5f5f5;border-color:#f5f5f5;text-decoration:line-through}.days i.is{border-color:#00598c;color:#00598c;font-weight:600}
+.notes{display:flex;flex-direction:column;gap:24px;padding-block:140px 40px}
+.notes li{position:relative;border-top:1px solid rgb(255 255 255/.55);padding-top:14px}
+.notes li::before{content:"";position:absolute;top:-1px;right:100%;width:72px;border-top:1px solid rgb(255 255 255/.55)}
+.notes li::after{content:"";position:absolute;top:-7px;right:calc(100% + 66px);width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--sheet)}
+.notes b{display:block;font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}.notes .wave{margin-bottom:8px}.notes span{display:block;text-wrap:pretty;color:#d3e4ef;font-size:16px}
+.wave{display:flex;align-items:center;gap:3px;height:34px}
+.wave i{width:3px;border-radius:3px;background:currentColor;height:calc(var(--h)*1%)}
+.wave.on i{animation:talk .7s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-83ms)}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+
+/* demo */
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 372px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.view{background:var(--soft);padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:14px;border-inline-end:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.addr{font:14px var(--mono);color:var(--mute);overflow-wrap:anywhere}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:3px}
+.seg button{border:0;background:none;min-height:38px;padding:0 16px;border-radius:5px;font-size:15px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shop{border:1px solid #dedede;border-radius:8px;flex:1;container-type:inline-size;padding-bottom:26px}
+.shop .new{border:1px solid #cfcfcf;border-radius:6px;padding:7px 13px;font-weight:600;font-size:14px;color:#191919;background:#fff;white-space:nowrap}
+.shop.b-new .new{background:var(--pick,#c8401c);border-color:var(--pick,#c8401c);color:#fff;font-size:16px;padding:10px 18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 150px;grid-template-areas:"orders filters";gap:26px}
+.cols>table{grid-area:orders}.cols>aside{grid-area:filters}
+.b-filters .cols{grid-template-columns:150px minmax(0,1fr);grid-template-areas:"filters orders"}
+.shop table{width:100%;border-collapse:collapse;align-self:start}
+.shop th{font-weight:500;color:#6a6a6a;text-align:start;padding:0 8px 9px 0;font-size:14px}.shop td{border-top:1px solid #ececec;padding:12px 8px 12px 0;vertical-align:top}
+.shop th:last-child,.shop td:last-child{text-align:end;padding-inline-end:0;font-variant-numeric:tabular-nums}
+.shop td small{display:block;color:#6a6a6a;font-size:14px}.late{color:#b03312;font-weight:600}
+aside{border:1px solid #e2e2e2;border-radius:6px;padding:14px;align-self:start;font-size:14px;background:#fff}aside b{display:block;margin-bottom:8px}
+aside label{display:flex;gap:8px;align-items:center;padding:4px 0}aside label::before{content:"";flex:none;width:14px;height:14px;border:1px solid #b9b9b9;border-radius:3px}aside label.y::before{background:#191919;border-color:#191919}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#f5f5f5;border-radius:6px;padding:14px 16px;margin-bottom:26px}
+.sum[hidden]{display:none}.sum strong{display:block;font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.sum span{font-size:14px;color:#5e5e5e}
+@container(max-width:560px){.opt{display:none}.cols,.b-filters .cols{gap:16px}.cols{grid-template-columns:minmax(0,1fr) 106px}.b-filters .cols{grid-template-columns:106px minmax(0,1fr)}aside{padding:10px}.bar{padding:12px 14px}.pad{padding:18px 14px 0}.sum{padding:12px;gap:8px}.sum strong{font-size:18px}}
+.safe{font-size:15px;color:var(--mute)}
+.panel{display:flex;flex-direction:column;gap:18px;padding:22px}
+.panel h3{font-size:18px}
+.log{display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.45}
+.log li{max-width:92%;padding:10px 14px;border-radius:10px;background:var(--soft)}
+.log .me{align-self:flex-end;background:var(--fill);color:#fff}
+.mic{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--link);min-height:60px}
+.mic span{color:var(--mute);font-size:15px}.mic .wave{flex:none}
+.say{display:flex;flex-direction:column;gap:8px}.say p,.pick p{font-size:15px;color:var(--mute)}
+.say button{border:1px solid var(--line);background:none;border-radius:8px;text-align:start;padding:10px 14px;min-height:46px;font-size:16px;font-weight:500;line-height:1.35}
+.say button:hover:not(:disabled){border-color:var(--link);color:var(--link)}button:disabled{opacity:.45;cursor:default}
+.pick div{display:flex;gap:10px;margin-top:8px}.pick button{width:44px;height:44px;border-radius:8px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}.pick button[aria-pressed=true]{box-shadow:0 0 0 2px var(--link)}
+.act{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:10px}
+[hidden]{display:none!important}
+.spec article{border-top:1px solid var(--line);padding-block:14px}.spec article:last-of-type{border-bottom:1px solid var(--line)}
+.spec h4{margin:0 0 8px;font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.spec dl{display:grid;grid-template-columns:82px minmax(0,1fr);gap:5px 12px;font-size:15px;line-height:1.4}.spec dt{color:var(--mute)}
+.spec code{font:13px/1.5 var(--mono);overflow-wrap:anywhere}.meta{font-size:15px;color:var(--mute)}
+
+/* four points */
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;gap:1px;background:var(--line)}
+.four li{background:var(--bg);display:flex;flex-direction:column}
+.four svg{width:100%;max-width:440px;margin:auto;display:block;padding:30px 20px 10px;overflow:visible}
+.four div{padding:14px 28px 30px}.four h3{font-size:clamp(22px,2.3vw,27px);margin-bottom:6px}.four p{color:var(--mute);max-width:44ch}
+svg text{font-family:var(--sans);font-size:16px;fill:var(--ink)}svg .m{font-family:var(--mono);font-size:15px}
+.g{stroke:var(--draw);fill:none;stroke-width:1.25}.gd{stroke:var(--draw);fill:none;stroke-width:1.25;stroke-dasharray:5 5}.gf{fill:var(--line)}.b{stroke:var(--link);fill:none;stroke-width:2}.bf{fill:var(--fill)}.pf{fill:var(--bg)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(32px,5vw,64px)}
+.pipe li{padding-inline-end:22px}
+.pipe svg{display:block;width:112px;height:84px;margin-bottom:22px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pipe .rail{position:relative;border-top:1px solid rgb(255 255 255/.6);margin-inline-end:-22px;margin-bottom:22px}
+.pipe .rail::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#fff}
+.pipe li:last-child .rail{margin-inline-end:0}.pipe li:last-child .rail::after{content:"";position:absolute;right:0;top:-5px;width:9px;height:9px;border:solid #fff;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.pipe h3{font-size:21px;margin-bottom:8px;text-wrap:balance}.pipe p{text-wrap:pretty;font-size:16px;color:#d9e8f1;line-height:1.45}
+
+/* developers */
+.dev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 72px;align-items:start}
+.facts{margin-top:28px;border-top:1px solid var(--line)}.facts li{border-bottom:1px solid var(--line);padding-block:14px}.facts b{display:block;font-weight:650}.facts span{color:var(--mute);font-size:16px}
+.code{background:#22272b;color:#f3f5f6;border-radius:10px;overflow:hidden}
+.code header{background:#131619;display:flex;align-items:center;gap:2px;padding:6px 8px}
+.code header button{border:0;background:none;color:#a9b0b5;font-size:15px;font-weight:500;min-height:44px;padding:0 11px;border-radius:6px;white-space:nowrap}
+.code header button[aria-pressed=true]{color:#fff;background:#2c3237}.code header .copy{margin-inline-start:auto;color:#fff}
+.code :focus-visible{outline-color:#fff;outline-offset:-3px}
+.code pre{overflow-x:auto;padding:20px;font:14px/1.7 var(--mono);min-height:352px;tab-size:2}.code pre em{font-style:normal;color:#b9b2f5}.code pre q{quotes:none;color:#f0d264}.code pre i{font-style:normal;color:#98a1a7}
+.tabs{display:flex;overflow-x:auto}
+
+/* close */
+.end h2{font-size:clamp(34px,5.6vw,68px)}.end .lead{color:#d9e8f1;margin-block:22px 30px}
+.end .btn{background:#fff;color:#00466f;border-color:#fff}.end .btn.ghost{background:none;color:#fff;border-color:rgb(255 255 255/.6)}
+footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;border-top:1px solid rgb(255 255 255/.35);margin-top:clamp(56px,8vw,104px);padding-block:20px 28px;font-size:15px;color:#d9e8f1}
+footer a{padding-block:10px}footer span{margin-inline-end:auto}
+
+@media(max-width:1000px){.stage{grid-template-columns:minmax(0,1fr);gap:0}.notes{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:0 30px}.notes li{border:0;padding:0}.notes li::before,.notes li::after{display:none}.notes b{font-size:17px}.notes span{font-size:15px}
+.demo{grid-template-columns:minmax(0,1fr)}.view{border-inline-end:0;border-bottom:1px solid var(--line)}
+.pipe{grid-template-columns:minmax(0,1fr)}.pipe li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 26px;padding:0 0 26px;position:relative}.pipe svg{grid-row:1/4;margin:0}.pipe .rail{display:none}.pipe li+li{border-top:1px solid rgb(255 255 255/.35);padding-top:26px}.pipe p{max-width:46ch}
+.dev{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top,.head{grid-template-columns:minmax(0,1fr)}nav .in{display:none}.four{grid-template-columns:minmax(0,1fr)}.four div{padding-inline:20px}}
+@media(max-width:560px){body{font-size:16px}.notes{grid-template-columns:minmax(0,1fr);gap:14px}.notes li:nth-child(n+2){display:grid;grid-template-columns:auto;}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.days>div:nth-child(n+4){display:none}.stage .bar span{display:none}.shop .bar{gap:12px}.shop .bar span{display:none}.pipe li{grid-template-columns:76px minmax(0,1fr);gap:0 18px}.pipe svg{width:76px;height:57px}.panel{padding:18px}.four svg{padding:24px 8px 8px}footer span{flex-basis:100%}.code header{flex-wrap:wrap}.code pre{font-size:13px;min-height:0;padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav aria-label="Main">
+<a class="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#00598c"/><path transform="translate(9 9.5) scale(1.25)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>Specify</a>
+<a class="in" href="#demo">Demo</a><a class="in" href="#why">Why Specify</a><a class="in" href="#workflow">Workflow</a><a class="in" href="#developers">Developers</a>
+<a class="btn" href="https://github.com/Lim-Jie/specify-ai">GitHub</a>
+</nav>
+</div>
+
+<main id="top">
+<div class="wrap top">
+<h1>The modern collaborative tool for software development.</h1>
+<div>
+<p class="lead">Collaboratively visualize and specify changes to existing software before implementation.</p>
+<div class="row"><a class="btn main" href="#demo">Try the demo</a><a class="btn" href="https://github.com/Lim-Jie/specify-ai">View on GitHub</a></div>
+</div>
+</div>
+
+<div class="sheet">
+<div class="wrap stage">
+<div class="app" role="img" aria-label="A clinic booking page. A new panel at the top, marked as a proposal, shows the next free appointment.">
+<div class="bar"><b>Fernhill Clinic</b><span>Appointments</span><span>Doctors</span><span>Contact</span></div>
+<div class="pad">
+<h4>Book an appointment</h4>
+<div class="next chg"><div><small>Next free appointment</small><strong>Tuesday 12 January, 09:40</strong></div><span class="pill">Book this time</span></div>
+<div class="days" id="days"></div>
+</div>
+</div>
+<ul class="notes">
+<li><div class="wave" data-wave="34"></div><b>“Put the next free time at the top.”</b><span>The clinic manager says it.</span></li>
+<li><b>It appears on the page.</b><span>On a copy. The live page has not changed.</span></li>
+<li><b>They approve it.</b><span>The developer gets the exact change in writing.</span></li>
+</ul>
+</div>
+</div>
+
+<section class="band" id="demo">
+<div class="wrap">
+<div class="head"><h2>Speak to your software.</h2><p class="lead">Describe a change. See it happen. Refine it together.</p></div>
+<div class="demo">
+<div class="view">
+<div class="tools"><span class="addr">staging.harbour.example/orders</span><div class="seg" role="group" aria-label="Compare"><button id="before" aria-pressed="false">Before</button><button id="after" aria-pressed="true">After</button></div></div>
+<div class="app shop b-filters" id="shop">
+<div class="bar"><b>Harbour Supply</b><span>Orders</span><span>Stock</span><div class="new" data-m="new">New order</div></div>
+<div class="pad">
+<h4>Orders</h4>
+<div class="sum" id="sum" data-m="sum" hidden><div><strong>5</strong><span>orders this week</span></div><div><strong>$5,159</strong><span>total value</span></div><div><strong>1</strong><span>running late</span></div></div>
+<div class="cols">
+<table data-m="orders"><thead><tr><th>Order</th><th class="opt">Due</th><th class="opt">Status</th><th>Total</th></tr></thead><tbody id="rows"></tbody></table>
+<aside data-m="filters" class="chg"><b>Filters</b><label class="y">Packed</label><label class="y">Sent</label><label class="y">Late</label><label>Canceled</label></aside>
+</div>
+</div>
+</div>
+<p class="safe" id="safe">This is a proposal on a copy of the page. The live app and its code have not changed.</p>
+</div>
+
+<div class="panel">
+<div id="talk" style="display:contents">
+<h3>Maya, operations manager</h3>
+<ul class="log" id="log" aria-live="polite"></ul>
+<div class="mic"><div class="wave" id="mic" data-wave="18"></div><span id="heard">Ready for the next request.</span></div>
+<div class="pick" id="pick" hidden><p>Pick another color</p><div id="colors"></div></div>
+<div class="say" id="sayBox"><p>Choose what Maya says next</p><div class="say" id="say"></div></div>
+<div class="act"><button class="btn main" id="yes">Approve</button><button class="btn" id="undo">Undo</button></div>
+</div>
+<div id="spec" class="spec" hidden>
+<h3 tabindex="-1" id="specTitle">Specification</h3>
+<p class="meta" style="margin:4px 0 16px">Approved by Maya, operations manager. Page: /orders</p>
+<div id="items"></div>
+<div class="act" style="margin-top:18px"><button class="btn main" id="copySpec">Copy for a developer</button><button class="btn" id="back">Back</button></div>
+</div>
+</div>
+</div>
+<p class="safe" style="margin-top:14px">Sample apps and data. In this demo you choose the requests. In Specify, people speak or type their own.</p>
+</div>
+</section>
+
+<section class="band" id="why" style="padding-top:0">
+<div class="wrap">
+<h2 style="margin-bottom:clamp(28px,4vw,48px)">A better way to build together.</h2>
+<ul class="four">
+<li><svg viewBox="0 0 400 200" aria-hidden="true"><rect class="g" x="10" y="10" width="380" height="180" rx="8"/><path class="g" d="M10 42H390"/><rect class="gf" x="34" y="64" width="150" height="12" rx="3"/><rect class="gf" x="34" y="86" width="104" height="12" rx="3"/><rect class="gd" x="262" y="64" width="104" height="38" rx="6"/><path class="b" d="M314 110C308 146 244 158 188 151M198 143l-11 8 10 10"/><rect class="bf" x="34" y="128" width="144" height="42" rx="6"/><text x="106" y="155" text-anchor="middle" style="fill:#fff;font-weight:600">Book now</text></svg><div><h3>Don’t just comment.</h3><p>Make visual proposals directly on the application.</p></div></li>
+<li><svg viewBox="0 0 400 200" aria-hidden="true"><rect class="g" x="10" y="10" width="380" height="180" rx="8"/><path class="g" d="M10 48H390"/><circle class="g" cx="30" cy="29" r="5"/><circle class="g" cx="47" cy="29" r="5"/><text x="68" y="35" class="m">staging.yourapp.com</text><rect class="gf" x="34" y="72" width="92" height="94" rx="5"/><rect class="gf" x="154" y="72" width="92" height="94" rx="5"/><rect class="gf" x="274" y="72" width="92" height="94" rx="5"/><path class="b" d="M144 78V62h16M240 62h16v16M256 160v16h-16M160 176h-16v-16"/></svg><div><h3>No separate mockups.</h3><p>Work on the actual software, not a replica.</p></div></li>
+<li><svg viewBox="0 0 400 200" aria-hidden="true"><path class="b" d="M158 34C210 34 196 100 244 100M158 100H244M158 166C210 166 196 100 244 100"/><g class="g"><circle cx="26" cy="29" r="7"/><path d="M12 50c0-16 28-16 28 0"/><circle cx="26" cy="95" r="7"/><path d="M12 116c0-16 28-16 28 0"/><circle cx="26" cy="161" r="7"/><path d="M12 182c0-16 28-16 28 0"/></g><text x="52" y="40">Client</text><text x="52" y="106">Designer</text><text x="52" y="172">Manager</text><rect class="g" x="250" y="34" width="140" height="132" rx="8"/><path class="g" d="M250 60H390"/><rect class="gf" x="268" y="78" width="104" height="10" rx="3"/><rect class="gf" x="268" y="97" width="70" height="10" rx="3"/><rect class="bf" x="268" y="122" width="62" height="24" rx="5"/></svg><div><h3>Everyone can contribute.</h3><p>Designed for clients, designers and project managers. No coding required.</p></div></li>
+<li><svg viewBox="0 0 400 200" aria-hidden="true"><rect class="g" x="10" y="16" width="156" height="168" rx="8"/><text x="28" y="48" style="font-weight:600">Specification</text><path class="g" d="M10 64H166"/><path class="b" d="M28 86l5 5 9-10M28 118l5 5 9-10M28 150l5 5 9-10"/><text x="54" y="92">Before</text><text x="54" y="124">After</text><text x="54" y="156">Values</text><path class="b" d="M174 100h32M197 91l10 9-10 9"/><rect class="g" x="216" y="46" width="174" height="108" rx="8"/><path class="g" d="M216 72H390"/><text x="232" y="98" class="m">get_feedback</text><rect class="gf" x="232" y="112" width="118" height="9" rx="3"/><rect class="gf" x="232" y="129" width="84" height="9" rx="3"/></svg><div><h3>Give developers clarity.</h3><p>Deliver structured, visually validated requirements to existing coding agents through MCP.</p></div></li>
+</ul>
+</div>
+</section>
+
+<section class="sheet band" id="workflow">
+<div class="wrap">
+<h2>From intent to implementation.</h2>
+<ol class="pipe">
+<li><svg viewBox="0 0 112 84"><path d="M8 38v8M20 30v24M32 18v48M44 32v20M56 8v68M68 24v36M80 34v16M92 26v32M104 38v8"/></svg><div class="rail"></div><h3>Stakeholder intent</h3><p>They say it, type it or point at it.</p></li>
+<li><svg viewBox="0 0 112 84"><rect x="4" y="6" width="104" height="72" rx="6"/><path d="M4 22h104"/><rect x="70" y="34" width="26" height="32" rx="3" stroke-dasharray="4 4"/><rect x="16" y="34" width="26" height="32" rx="3" fill="#fff"/><path d="M64 50H49M54 45l-5 5 5 5"/></svg><div class="rail"></div><h3>Live visual modification</h3><p>Specify shows the change on a copy of the page.</p></li>
+<li><svg viewBox="0 0 112 84"><circle cx="56" cy="42" r="34"/><path d="M40 43l11 11 22-24" stroke-width="2.5"/></svg><div class="rail"></div><h3>Stakeholder approval</h3><p>Nothing is sent until they say yes.</p></li>
+<li><svg viewBox="0 0 112 84"><path d="M28 4h42l16 16v60H28zM70 4v16h16"/><path d="M40 34h34M40 46h34M40 58h20"/></svg><div class="rail"></div><h3>Structured specification</h3><p>Specify writes down the before, the after and the exact values.</p></li>
+<li><svg viewBox="0 0 112 84"><rect x="4" y="6" width="104" height="72" rx="6"/><path d="M20 28l12 11-12 11M42 52h26"/></svg><div class="rail"></div><h3>Developer implementation</h3><p>Your team builds it, with the coding agent it already uses.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="developers">
+<div class="wrap dev">
+<div>
+<h2>Add it to the app you already have.</h2>
+<ul class="facts">
+<li><b>Your app stays where it is</b><span>Install the package on your own staging site.</span></li>
+<li><b>Your code stays yours</b><span>Proposals never edit it. Your developers decide what ships.</span></li>
+<li><b>Only invited people see it</b><span>It opens with a link and a PIN. Other visitors see nothing.</span></li>
+<li><b>It fits your tracker</b><span>GitHub Issues, Linear, Jira and Trello, with alerts in Slack.</span></li>
+<li><b>Open source</b><span>AGPL-3.0, with the npm package under MIT. Host it yourself or run it on your computer.</span></li>
+</ul>
+</div>
+<div class="code">
+<header><div class="tabs" role="group" aria-label="Setup"><button data-tab="react" aria-pressed="true">React</button><button data-tab="script" aria-pressed="false">Script tag</button><button data-tab="mcp" aria-pressed="false">Coding agent</button></div><button class="copy" id="copyCode">Copy</button></header>
+<pre id="react" tabindex="0"><i>// npm install specify-ai</i>
+<em>import</em> { Specify } <em>from</em> <q>"specify-ai/react"</q>;
+
+<em>export default function</em> RootLayout({ children }) {
+  <em>return</em> (
+    &lt;html lang=<q>"en"</q>&gt;
+      &lt;body&gt;
+        {children}
+        &lt;Specify
+          projectId=<q>"proj_..."</q>
+          apiOrigin=<q>"https://your-dashboard.example.com"</q>
+        /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</pre>
+<pre id="script" tabindex="0" hidden><i>&lt;!-- No install. Your dashboard serves the file. --&gt;</i>
+&lt;script
+  src=<q>"https://your-dashboard.example.com/specify.js"</q>
+  data-project-id=<q>"proj_..."</q>
+  defer
+&gt;&lt;/script&gt;
+
+<i>&lt;!-- Then open your site with ?specify --&gt;</i></pre>
+<pre id="mcp" tabindex="0" hidden><i># In Claude Code, from the root of your project</i>
+claude mcp add specify \
+  --env SPECIFY_URL=<q>https://your-dashboard.example.com</q> \
+  --env SPECIFY_TOKEN=<q>specify_agent_xxx</q> \
+  --env SPECIFY_PROJECT=<q>proj_xxx</q> \
+  -- node <q>/path/to/specify-ai/packages/mcp/dist/index.mjs</q>
+
+<i># Then ask it
+# "Get all open feedback and fix them"</i></pre>
+</div>
+</div>
+</section>
+</main>
+
+<div class="sheet end">
+<div class="wrap" style="padding-top:clamp(72px,10vw,136px)">
+<h2>Specify, the source of truth between builders and stakeholders.</h2>
+<p class="lead">One shared understanding of what needs to be built, before it gets built.</p>
+<div class="row"><a class="btn" href="https://github.com/Lim-Jie/specify-ai">View on GitHub</a><a class="btn ghost" href="#demo">Try the demo</a></div>
+<footer><span>Specify is open source.</span><a href="https://github.com/Lim-Jie/specify-ai#readme">Read the docs</a><a href="https://www.npmjs.com/package/specify-ai">npm</a><a href="https://github.com/Lim-Jie/specify-ai/blob/main/LICENSE">License</a></footer>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)');
+document.querySelectorAll('[data-wave]').forEach(w=>{w.innerHTML=Array.from({length:+w.dataset.wave},(_,n)=>`<i style="--n:${n};--h:${Math.round(18+80*Math.abs(Math.sin(n*1.7)*Math.cos(n*.45)))}"></i>`).join('')});
+$('days').innerHTML=[['Mon 11','09:00-','10:20-','14:00-','16:20-'],['Tue 12','09:00-','09:40*','15:20','16:40'],['Wed 13','10:00','11:20','16:00-','17:00'],['Thu 14','09:20-','13:00','14:40','16:20-'],['Fri 15','09:00','10:40-','15:00','16:40']].map(([d,...t])=>`<div><b>${d}</b>${t.map(x=>`<i class="${x.endsWith('-')?'off':x.endsWith('*')?'is':''}">${x.slice(0,5)}</i>`).join('')}</div>`).join('');
+$('rows').innerHTML=[['Marlow Kitchens','2048','14 Jan','Packed','$1,240'],['Oak &amp; Pine Café','2047','13 Jan','Late','$386'],['Field House','2046','13 Jan','Packed','$2,075'],['Rosa’s Bakery','2045','12 Jan','Sent','$540'],['Northside Gym','2044','12 Jan','Sent','$918']].map(r=>`<tr><td>${r[0]}<small>${r[1]}</small></td><td class="opt">${r[2]}</td><td class="opt${r[3]=='Late'?' late':''}">${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+const colors=[['#c8401c','Red'],['#1d6b45','Green'],['#191919','Black']];
+const asks={
+filters:{say:'Move the filters to the left.',reply:'The filters now sit to the left of the orders. Is that right?',title:'Move the filters to the left',now:'To the right of the orders list',next:'To the left of the orders list, same size',vals:()=>['grid-template-areas: "orders filters" → "filters orders"'],type:'Frontend'},
+new:{say:'Make New order easier to spot.',reply:'New order is now larger and filled in. You can change the color.',title:'Make the New order button stand out',now:'White with a gray outline',next:'Larger, filled with color',vals:()=>[`background-color: #ffffff → ${color}`,'font-size: 14px → 16px'],type:'Frontend'},
+sum:{say:'Show this week’s total above the orders.',reply:'A summary now sits above the orders: 5 orders, $5,159, 1 running late.',title:'Add a weekly summary above the orders',now:'No summary on this page',next:'Orders, total value and late orders for this week, above the list',vals:()=>[],type:'Frontend and backend'}};
+let done=['filters'], color=colors[0][0], showBefore=false, busy=false, timer=0;
+const shop=$('shop'), parts=[...shop.querySelectorAll('[data-m]')];
+
+const paint=()=>{
+  const old=parts.map(e=>e.getBoundingClientRect()), wasHidden=parts.map(e=>e.hidden);
+  const on=k=>done.includes(k)&&!showBefore;
+  for(const k in asks)shop.classList.toggle('b-'+k,on(k));
+  $('sum').hidden=!on('sum'); shop.style.setProperty('--pick',color);
+  parts.forEach(e=>e.classList.toggle('chg',on(e.dataset.m)));
+  if(!still.matches)parts.forEach((e,i)=>{const r=e.getBoundingClientRect(),o=old[i];if(e.hidden)return;
+    if(wasHidden[i])return e.animate([{opacity:0},{opacity:1}],{duration:450});
+    const x=o.left-r.left,y=o.top-r.top;if(Math.abs(x)+Math.abs(y)>1)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,0,0,1)'})});
+  $('before').setAttribute('aria-pressed',showBefore);$('after').setAttribute('aria-pressed',!showBefore);
+  $('safe').textContent=showBefore||!done.length?'This is the live app as it is today.':'This is a proposal on a copy of the page. The live app and its code have not changed.';
+};
+const panel=()=>{
+  $('log').innerHTML=done.length?done.map(k=>`<li class="me">${asks[k].say}</li><li>${asks[k].reply}</li>`).join(''):'<li>What would you like to change on this page?</li>';
+  const left=Object.keys(asks).filter(k=>!done.includes(k));
+  $('sayBox').hidden=!left.length;
+  $('say').innerHTML=left.map(k=>`<button data-ask="${k}"${busy?' disabled':''}>“${asks[k].say}”</button>`).join('');
+  $('pick').hidden=!done.includes('new')||busy;
+  $('colors').innerHTML=colors.map(([c,n])=>`<button data-color="${c}" aria-label="${n}" aria-pressed="${c==color}" style="background:${c}"></button>`).join('');
+  $('yes').disabled=$('undo').disabled=busy||!done.length;
+  $('mic').classList.toggle('on',busy);
+};
+const ask=k=>{
+  if(busy)return; busy=true; showBefore=false; paint(); panel();
+  const words=asks[k].say.split(' '); let n=0;
+  const step=()=>{ if(n<words.length){n++;$('heard').textContent=words.slice(0,n).join(' ');timer=setTimeout(step,still.matches?0:170);}
+    else timer=setTimeout(()=>{busy=false;done.push(k);$('heard').textContent=done.length<3?'Ready for the next request.':'Ready to approve.';paint();panel();},still.matches?0:420); };
+  step();
+};
+const specText=()=>['Specification for /orders','Approved by Maya, operations manager',...done.map(k=>{const a=asks[k];return `\n${a.title}\nIn their words: ${a.say}\nNow: ${a.now}\nShould be: ${a.next}${a.vals().map(v=>'\nValue: '+v).join('')}\nType: ${a.type}`})].join('\n');
+const copy=async(text,b)=>{const was=b.dataset.was||(b.dataset.was=b.textContent);try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent=was,1600)};
+
+$('say').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)ask(b.dataset.ask)});
+$('colors').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(!b)return;color=b.dataset.color;showBefore=false;paint();panel();$('colors').querySelector('[aria-pressed=true]').focus()});
+$('undo').addEventListener('click',()=>{done.pop();showBefore=false;$('heard').textContent='Ready for the next request.';paint();panel()});
+$('before').addEventListener('click',()=>{if(!busy){showBefore=true;paint()}});
+$('after').addEventListener('click',()=>{showBefore=false;paint()});
+$('yes').addEventListener('click',()=>{showBefore=false;paint();
+  $('items').innerHTML=done.map(k=>{const a=asks[k],v=a.vals();return `<article><h4>${a.title}</h4><dl><dt>They said</dt><dd>${a.say}</dd><dt>Now</dt><dd>${a.now}</dd><dt>Should be</dt><dd>${a.next}</dd>${v.length?`<dt>Values</dt><dd>${v.map(x=>`<code>${x}</code>`).join('<br>')}</dd>`:''}<dt>Type</dt><dd>${a.type}</dd></dl></article>`}).join('');
+  $('talk').hidden=true;$('spec').hidden=false;$('specTitle').focus({preventScroll:true})});
+$('back').addEventListener('click',()=>{$('spec').hidden=true;$('talk').hidden=false;$('yes').focus({preventScroll:true})});
+$('copySpec').addEventListener('click',e=>copy(specText(),e.currentTarget));
+const tabs=[...document.querySelectorAll('[data-tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(x=>{const y=x==t;x.setAttribute('aria-pressed',y);$(x.dataset.tab).hidden=!y})));
+$('copyCode').addEventListener('click',e=>copy(tabs.map(t=>$(t.dataset.tab)).find(p=>!p.hidden).textContent,e.currentTarget));
+panel();
+}
+</script>
+</body>
+</html>
