@@ -16,6 +16,7 @@ const PRODUCT_URL = `http://localhost:${PRODUCT_PORT}`;
 const PRODUCT_SCRIPT = "scripts/dev-all.mjs";
 
 const children = new Set();
+let stopping = false;
 
 function answersOn(port) {
   return new Promise((done) => {
@@ -33,7 +34,7 @@ function stopAll(signal) {
   for (const child of children) child.kill(signal);
 }
 
-// When one of the two ends, the other ends with it.
+// When one of the two ends by itself, the other ends with it.
 function start(name, script, args, options) {
   const child = spawn(process.execPath, [script, ...args], {
     stdio: "inherit",
@@ -43,7 +44,7 @@ function start(name, script, args, options) {
   child.on("exit", (code) => {
     children.delete(child);
     if (code) process.exitCode = code;
-    if (children.size > 0) {
+    if (children.size > 0 && !stopping) {
       console.log(`${name} stopped.`);
       stopAll("SIGTERM");
     }
@@ -60,9 +61,14 @@ function startSite() {
 }
 
 // Ctrl+C reaches both by itself. Wait for them to close their servers.
-process.on("SIGINT", () => undefined);
+process.on("SIGINT", () => {
+  stopping = true;
+});
 for (const signal of ["SIGTERM", "SIGHUP"]) {
-  process.on(signal, () => stopAll(signal));
+  process.on(signal, () => {
+    stopping = true;
+    stopAll(signal);
+  });
 }
 
 if (await answersOn(SITE_PORT)) {
