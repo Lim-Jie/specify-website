@@ -1,25 +1,25 @@
 .player {
   position: relative;
-  max-width: 1100px;
+  max-width: 1152px;
   margin-inline: auto;
 }
 
 /*
  * As wide as it can be with the whole window on the first screen, but never
  * under 720px, where its text would be too small. The space taken is the
- * navigation bar, the headline with the air around it, and a margin below the
- * window. The window is 1.6 times as wide as it is high.
+ * navigation bar and the headline with the air around it. The window is 1.6
+ * times as wide as it is high.
  */
 @media (min-width: 900px) {
   .player {
     --space-taken: calc(
       72px + var(--spacing-hero-above) + var(--headline-height) +
-        var(--spacing-hero-below) + 28px
+        var(--spacing-hero-below)
     );
     --fitting-width: max(720px, (100svh - var(--space-taken)) * 1.6);
-    max-width: min(1100px, var(--fitting-width));
+    max-width: min(1152px, var(--fitting-width));
     /* Whole pixels in both directions, or a dark line shows beside the sheet. */
-    max-width: min(1100px, round(down, var(--fitting-width), 16px));
+    max-width: min(1152px, round(down, var(--fitting-width), 16px));
   }
 }
 
@@ -59,13 +59,8 @@
 }
 
 @media (max-width: 640px) {
-  .player {
-    display: flex;
-    flex-direction: column;
-  }
-
   .pauseButton {
-    top: 45px;
+    top: 5px;
     right: 6px;
     width: 32px;
     height: 32px;

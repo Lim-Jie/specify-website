@@ -26,11 +26,9 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: var(--stage-width) / var(--stage-height);
-  border-radius: 12px;
+  border-radius: 12px 12px 0 0;
   background: #fff;
-  box-shadow:
-    0 0 0 1px var(--color-window-edge),
-    0 18px 50px -12px rgb(0 0 0 / 0.3);
+  box-shadow: 0 0 0 1px var(--color-window-edge);
 }
 
 @media (max-width: 1239px), (max-height: 1040px) {
@@ -51,7 +49,7 @@
   .window {
     --stage-width: 350;
     --stage-height: 604;
-    border-radius: 16px;
+    border-radius: 16px 16px 0 0;
   }
 }
 

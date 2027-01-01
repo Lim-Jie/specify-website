@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./demo-player.module.css";
+import { GroundGlow } from "./ground-glow";
 
 /** Plays by itself, and stands still while it is paused or cannot be seen. */
 export function DemoPlayer({ children }: { children: ReactNode }) {
@@ -31,6 +32,7 @@ export function DemoPlayer({ children }: { children: ReactNode }) {
       className={styles.player}
       data-paused={pausedByVisitor || !inSight || undefined}
     >
+      <GroundGlow />
       {children}
       <button
         type="button"

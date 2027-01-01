@@ -43,6 +43,8 @@
 .comparison {
   position: absolute;
   inset: 75px 20px auto;
+  /* Ends behind the footer, or a line of it shows under that when scaled. */
+  max-height: calc(100% - 85px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
@@ -101,9 +103,8 @@
 
 .footer {
   position: absolute;
-  /* Reaches past the sheet, or a line of the text behind it shows when scaled. */
-  inset: auto 0 -2px;
-  height: 65px;
+  inset: auto 0 0;
+  height: 63px;
   border-top: 1px solid #e4e4e7;
   background: #fff;
 }

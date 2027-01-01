@@ -5,7 +5,7 @@ export function DemoSection() {
     <section
       id="demo"
       aria-label="Preview"
-      className="page-width pt-hero-below pb-7"
+      className="page-width mt-auto pt-hero-below"
     >
       <Demo />
     </section>

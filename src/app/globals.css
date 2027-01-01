@@ -38,13 +38,11 @@
   --color-muted: #5e5e5e;
   --color-line: #dedede;
   --color-drawing: #9b9b9b;
-  --color-link: #00598c;
-  --color-action: #00598c;
-  --color-action-hover: #004a75;
-  --color-blueprint: #00598c;
-  --color-blueprint-text: #d9e8f1;
-  --color-blueprint-button: #00466f;
-  --color-window-edge: rgb(0 0 0 / 0.14);
+  --color-brand: #ff5c00;
+  --color-brand-hover: #ff7a2e;
+  --color-on-brand: #1f0d02;
+  --color-on-brand-muted: #3d1a04;
+  --color-window-edge: rgb(150 50 0 / 0.28);
   --color-code: #22272b;
   --color-code-bar: #131619;
   --color-code-tab: #2c3237;
@@ -54,7 +52,7 @@
   --color-code-keyword: #b9b2f5;
   --color-code-string: #f0d264;
   --color-logo-front: #fff;
-  --color-logo-back: #c8401c;
+  --color-logo-back: var(--color-brand);
   --color-logo-edge: #9b9b9b;
 
   --font-sans: var(--font-hanken-grotesk);
@@ -65,7 +63,7 @@
   --text-small: 15px;
   --text-base: 16px;
   --text-body: 17px;
-  --text-brand: 19px;
+  --text-wordmark: 19px;
   --text-lead: clamp(17px, 1.6vw, 20px);
   --text-step: 21px;
   --text-feature: clamp(22px, 2.3vw, 27px);
@@ -85,10 +83,7 @@
     --color-muted: #a6a6a6;
     --color-line: #2c2c2c;
     --color-drawing: #6d6d6d;
-    --color-link: #7cc0ea;
-    --color-action: #1a7ab3;
-    --color-blueprint: #00436a;
-    --color-window-edge: rgb(255 255 255 / 0.18);
+    --color-window-edge: rgb(255 190 140 / 0.45);
   }
 }
 
@@ -115,7 +110,7 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    --focus-ring: var(--color-link);
+    --focus-ring: var(--color-brand);
   }
 
   html {
@@ -175,20 +170,21 @@
 }
 
 @utility page-width {
+  width: 100%;
   max-width: 1200px;
   margin-inline: auto;
   padding-inline: max(20px, env(safe-area-inset-left, 0px));
 }
 
-/* White lines on blue, the ground of the workflow and of the closing section. */
-@utility blueprint {
-  --focus-ring: #fff;
-  --grid-line: rgb(255 255 255 / 0.07);
-  background-color: var(--color-blueprint);
+/* A sheet in the colour of the brand with a faint grid, under two sections. */
+@utility brand-sheet {
+  --focus-ring: var(--color-on-brand);
+  --grid-line: rgb(255 255 255 / 0.13);
+  background-color: var(--color-brand);
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-position: center top;
   background-size: 32px 32px;
-  color: #fff;
+  color: var(--color-on-brand);
 }

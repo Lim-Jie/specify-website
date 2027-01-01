@@ -1,7 +1,6 @@
 import { Closing } from "@/components/landing/closing";
-import { DemoSection } from "@/components/landing/demo-section";
 import { Developers } from "@/components/landing/developers";
-import { Hero } from "@/components/landing/hero";
+import { FirstScreen } from "@/components/landing/first-screen";
 import { NavigationBar } from "@/components/landing/navigation-bar";
 import { WhySpecify } from "@/components/landing/why-specify";
 import { Workflow } from "@/components/landing/workflow";
@@ -14,8 +13,7 @@ export default function LandingPage() {
     <>
       <NavigationBar />
       <main id="top">
-        <Hero />
-        <DemoSection />
+        <FirstScreen />
         <WhySpecify />
         <Workflow />
         <Developers />

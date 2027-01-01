@@ -13,7 +13,7 @@ export function NavigationBar() {
       >
         <a
           href="#top"
-          className="mr-auto flex items-center gap-2.5 py-2 text-brand font-bold tracking-[-0.02em]"
+          className="mr-auto flex items-center gap-2.5 py-2 text-wordmark font-bold tracking-[-0.02em]"
         >
           <Logo />
           Specify

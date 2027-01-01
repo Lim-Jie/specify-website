@@ -140,11 +140,6 @@ export const tracks = {
   wideLines: scrollLines(spokenLines.wide),
   narrowLines: scrollLines(spokenLines.narrow),
   answer: fadeIn([s.answering, s.answering + 0.06], [s.reset, s.reset + 0.3]),
-  speakerBars: track({ transform: scaleY(0.2) }, [
-    { at: s.speaking + 0.35, transform: scaleY(0.2) },
-    { at: [s.speaking + 0.5, s.thinking - 0.3], transform: scaleY(1) },
-    { at: s.thinking - 0.05, transform: scaleY(0.2) },
-  ]),
 
   // Who works, and on what
   consultantPresent: hiddenBetween(s.makingTheChange, s.changeMade),

@@ -2,10 +2,10 @@ import type { ComponentProps } from "react";
 
 const variants = {
   primary:
-    "min-h-[46px] border-action bg-action px-5 text-white hover:border-action-hover hover:bg-action-hover",
+    "min-h-[46px] border-brand bg-brand px-5 text-on-brand hover:border-brand-hover hover:bg-brand-hover",
   outline: "min-h-11 border-line bg-canvas px-3 hover:border-drawing md:px-4",
-  blueprint: "min-h-[46px] border-white bg-white px-5 text-blueprint-button",
-  blueprintOutline: "min-h-[46px] border-white/60 px-5 text-white",
+  onBrand: "min-h-[46px] border-on-brand bg-on-brand px-5 text-white",
+  onBrandOutline: "min-h-[46px] border-on-brand/50 px-5 text-on-brand",
 };
 
 type ButtonLinkProps = ComponentProps<"a"> & { variant: keyof typeof variants };

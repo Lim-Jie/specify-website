@@ -25,7 +25,7 @@ const steps: Step[] = [
           rx="3"
           strokeDasharray="4 4"
         />
-        <rect x="16" y="34" width="26" height="32" rx="3" fill="#fff" />
+        <rect x="16" y="34" width="26" height="32" rx="3" fill="currentColor" />
         <path d="M64 50H49M54 45l-5 5 5 5" />
       </>
     ),
@@ -63,11 +63,11 @@ const steps: Step[] = [
 ];
 
 const stepLayout =
-  "group grid grid-cols-[76px_minmax(0,1fr)] gap-x-4.5 pb-6.5 not-first:border-t not-first:border-white/35 not-first:pt-6.5 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-x-6.5 xl:block xl:pr-5.5 xl:pb-0 xl:not-first:border-t-0 xl:not-first:pt-0";
+  "group grid grid-cols-[76px_minmax(0,1fr)] gap-x-4.5 pb-6.5 not-first:border-t not-first:border-on-brand/30 not-first:pt-6.5 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-x-6.5 xl:block xl:pr-5.5 xl:pb-0 xl:not-first:border-t-0 xl:not-first:pt-0";
 
 export function Workflow() {
   return (
-    <section id="workflow" className="blueprint py-band">
+    <section id="workflow" className="brand-sheet py-band">
       <div className="page-width">
         <h2 className="text-section">From intent to implementation.</h2>
         <ol className="mt-[clamp(32px,5vw,64px)] grid xl:grid-cols-5">
@@ -77,7 +77,7 @@ export function Workflow() {
                 viewBox="0 0 112 84"
                 aria-hidden="true"
                 fill="none"
-                stroke="#fff"
+                stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -87,7 +87,7 @@ export function Workflow() {
               </svg>
               <Rail />
               <h3 className="mb-2 text-step text-balance">{title}</h3>
-              <p className="max-w-[46ch] text-base leading-[1.45] text-pretty text-blueprint-text xl:max-w-none">
+              <p className="max-w-[46ch] text-base leading-[1.45] text-pretty text-on-brand-muted xl:max-w-none">
                 {text}
               </p>
             </li>
@@ -101,9 +101,9 @@ export function Workflow() {
 /** The line that joins the steps, with a dot for each and an arrow at the end. */
 function Rail() {
   return (
-    <div className="relative mb-5.5 hidden border-t border-white/60 group-not-last:-mr-5.5 xl:block">
-      <span className="absolute -top-1.5 left-0 size-[11px] rounded-full bg-white" />
-      <span className="absolute -top-[5px] right-0 hidden size-[9px] rotate-45 border-t-[1.5px] border-r-[1.5px] border-white group-last:block" />
+    <div className="relative mb-5.5 hidden border-t border-on-brand/50 group-not-last:-mr-5.5 xl:block">
+      <span className="absolute -top-1.5 left-0 size-[11px] rounded-full bg-on-brand" />
+      <span className="absolute -top-[5px] right-0 hidden size-[9px] rotate-45 border-t-[1.5px] border-r-[1.5px] border-on-brand group-last:block" />
     </div>
   );
 }

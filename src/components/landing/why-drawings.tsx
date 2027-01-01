@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 const outline = "fill-none stroke-drawing stroke-[1.25]";
 const placeholder = "fill-line";
-const accentLine = "fill-none stroke-link stroke-2";
-const accentBlock = "fill-action";
+const accentLine = "fill-none stroke-brand stroke-2";
+const accentBlock = "fill-brand";
 const label = "fill-ink text-base";
 const code = "fill-ink font-mono text-small";
 
@@ -62,7 +62,7 @@ export function ProposalDrawing() {
         rx="6"
       />
       <text
-        className="fill-white text-base font-semibold"
+        className="fill-on-brand text-base font-semibold"
         x="106"
         y="155"
         textAnchor="middle"
