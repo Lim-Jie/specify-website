@@ -39,9 +39,10 @@
   --color-line: #dedede;
   --color-drawing: #9b9b9b;
   --color-brand: #ff5c00;
-  --color-brand-hover: #ff7a2e;
-  --color-on-brand: #1f0d02;
-  --color-on-brand-muted: #3d1a04;
+  --color-brand-hover: #e85200;
+  --color-brand-ink: #1f0d02;
+  /* White on this orange has a contrast of 3.1, so small text on it is larger and bolder. */
+  --color-on-brand: #fff;
   --color-window-edge: rgb(150 50 0 / 0.28);
   --color-code: #22272b;
   --color-code-bar: #131619;
@@ -63,6 +64,7 @@
   --text-small: 15px;
   --text-base: 16px;
   --text-body: 17px;
+  --text-label: 18px;
   --text-wordmark: 19px;
   --text-lead: clamp(17px, 1.6vw, 20px);
   --text-step: 21px;

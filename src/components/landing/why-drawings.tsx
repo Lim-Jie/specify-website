@@ -62,7 +62,7 @@ export function ProposalDrawing() {
         rx="6"
       />
       <text
-        className="fill-on-brand text-base font-semibold"
+        className="fill-on-brand text-label font-semibold"
         x="106"
         y="155"
         textAnchor="middle"

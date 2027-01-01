@@ -14,7 +14,7 @@ export function Closing() {
         <h2 className="text-closing">
           Specify, the source of truth between builders and stakeholders.
         </h2>
-        <p className="mt-5.5 mb-7.5 max-w-[46ch] text-lead leading-normal text-pretty text-on-brand-muted">
+        <p className="mt-5.5 mb-7.5 max-w-[46ch] text-lead leading-normal font-medium text-pretty">
           One shared understanding of what needs to be built, before it gets
           built.
         </p>
@@ -26,7 +26,7 @@ export function Closing() {
             Start reviewing your site
           </ButtonLink>
         </div>
-        <footer className="mt-[clamp(56px,8vw,104px)] flex flex-wrap items-center gap-x-6.5 gap-y-1.5 border-t border-on-brand/30 pt-5 pb-7 text-small text-on-brand-muted">
+        <footer className="mt-[clamp(56px,8vw,104px)] flex flex-wrap items-center gap-x-6.5 gap-y-1.5 border-t border-on-brand/50 pt-5 pb-7 text-body font-semibold">
           <span className="mr-auto max-sm:basis-full">
             Specify is open source.
           </span>
