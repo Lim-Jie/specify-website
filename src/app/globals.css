@@ -92,6 +92,9 @@
 /* Small laptops: a headline of two lines and less air leave room for the demo. */
 @custom-variant short (@media (width >= 900px) and (height < 880px));
 
+/* Screens on which each of the first two sections fits as a whole. */
+@custom-variant fits (@media (width >= 900px) and (height >= 720px));
+
 /*
  * The first screen. The demo takes the height that the navigation bar and the
  * headline leave, see demo-player.module.css.
@@ -117,7 +120,6 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 24px;
   }
 
   body {
@@ -176,6 +178,40 @@
   max-width: 1200px;
   margin-inline: auto;
   padding-inline: max(20px, env(safe-area-inset-left, 0px));
+}
+
+/* Holds a section in its place while the next one slides over it. */
+@utility stays-behind {
+  @variant fits {
+    @variant motion-safe {
+      position: sticky;
+      top: 0;
+
+      /* Or the keyboard could move to something that is covered. */
+      &:has(:focus-visible) {
+        position: relative;
+      }
+    }
+  }
+}
+
+/* Fades the first screen before the next headline comes close to its own. */
+@utility fades-behind {
+  @supports (animation-timeline: scroll()) {
+    @variant fits {
+      @variant motion-safe {
+        animation: fade-behind linear both;
+        animation-timeline: scroll(root);
+        animation-range: 30svh 70svh;
+      }
+    }
+  }
+}
+
+@keyframes fade-behind {
+  to {
+    opacity: 0.08;
+  }
 }
 
 /* A sheet in the colour of the brand with a faint grid, under two sections. */

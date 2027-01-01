@@ -40,7 +40,7 @@ To add something to every page on your computer only, such as the Specify toolba
 | `src/components/demo`        | The demo: the window, the page in it, the panel, the sheet and the pointer    |
 | `src/components/demo/data`   | What the demo shows and says                                                  |
 | `src/components/demo/motion` | When everything in the demo happens                                           |
-| `src/content`                | The setup snippets                                                            |
+| `src/content`                | The setup snippets and the FAQ                                                |
 | `src/lib`                    | The star count, the links and the address of the site                         |
 | `dev.mjs`                    | Starts the page and the product on a computer                                 |
 

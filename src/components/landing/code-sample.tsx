@@ -60,17 +60,19 @@ export function CodeSample({ samples }: { samples: Sample[] }) {
           {copyLabels[copyState]}
         </button>
       </div>
-      {samples.map(({ id, code }) => (
-        <pre
-          key={id}
-          ref={id === openId ? openCode : undefined}
-          hidden={id !== openId}
-          tabIndex={0}
-          className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7] tab-2 focus-visible:-outline-offset-3 sm:min-h-88 sm:p-5 sm:text-[14px]"
-        >
-          {code}
-        </pre>
-      ))}
+      {/* On top of each other, so the page keeps its height when one is opened. */}
+      <div className="grid">
+        {samples.map(({ id, code }) => (
+          <pre
+            key={id}
+            ref={id === openId ? openCode : undefined}
+            tabIndex={0}
+            className={`col-start-1 row-start-1 min-w-0 overflow-x-auto p-4 font-mono text-[13px] leading-[1.7] tab-2 focus-visible:-outline-offset-3 sm:p-5 sm:text-[14px] ${id === openId ? "" : "invisible"}`}
+          >
+            {code}
+          </pre>
+        ))}
+      </div>
     </div>
   );
 }

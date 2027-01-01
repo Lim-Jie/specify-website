@@ -12,7 +12,7 @@ function Drawing({ children }: { children: ReactNode }) {
     <svg
       viewBox="0 0 400 200"
       aria-hidden="true"
-      className="m-auto block w-full max-w-[440px] overflow-visible px-2 pt-6 pb-2 sm:px-5 sm:pt-7.5 sm:pb-2.5"
+      className="m-auto block w-full max-w-[440px] overflow-visible px-2 pt-6 pb-2 sm:px-5 sm:pt-7.5 sm:pb-2.5 fits:min-h-0 fits:max-w-[500px] fits:flex-1 fits:pt-[clamp(16px,3svh,30px)]"
     >
       {children}
     </svg>

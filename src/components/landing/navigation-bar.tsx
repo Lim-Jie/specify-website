@@ -21,6 +21,9 @@ export function NavigationBar() {
         <a href="#why" className={`max-md:hidden ${quietLink}`}>
           Why Specify
         </a>
+        <a href="#questions" className={`max-md:hidden ${quietLink}`}>
+          FAQ
+        </a>
         <a href={links.login} className={quietLink}>
           Sign in
         </a>

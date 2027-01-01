@@ -1,7 +1,7 @@
 import { Closing } from "@/components/landing/closing";
 import { Developers } from "@/components/landing/developers";
 import { FirstScreen } from "@/components/landing/first-screen";
-import { NavigationBar } from "@/components/landing/navigation-bar";
+import { Questions } from "@/components/landing/questions";
 import { WhySpecify } from "@/components/landing/why-specify";
 import { Workflow } from "@/components/landing/workflow";
 
@@ -11,12 +11,15 @@ export const revalidate = 3600;
 export default function LandingPage() {
   return (
     <>
-      <NavigationBar />
-      <main id="top">
+      <main>
         <FirstScreen />
         <WhySpecify />
-        <Workflow />
-        <Developers />
+        {/* Slides over the section above, so it needs a background of its own. */}
+        <div className="relative bg-canvas">
+          <Workflow />
+          <Developers />
+          <Questions />
+        </div>
       </main>
       <Closing />
     </>
