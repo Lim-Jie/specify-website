@@ -23,6 +23,8 @@ pnpm dev:site   # the landing page only
 
 `pnpm dev` expects Specify in `../specify` and runs its `pnpm dev:all`. If the dashboard already runs, it is left as it is. Set `SPECIFY_DIR` to use another folder, or `SITE_PORT` to use another port. Reload the page after each change.
 
+To add something to the page on your computer only, such as the Specify toolbar, put its HTML in `dev.local.html`. `dev.mjs` adds it to the page as it serves it. Git ignores the file, and it is never published.
+
 ## Deploy it
 
 Serve the `public` folder as static files. There is no build command. It deploys on its own, apart from the dashboard and the voice agent.

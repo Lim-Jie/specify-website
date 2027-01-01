@@ -16,6 +16,8 @@ const SPECIFY_DIR = resolve(
 );
 
 const PUBLIC_DIR = join(import.meta.dirname, "public");
+// Kept out of git. What it holds goes into the page here, never in public/.
+const LOCAL_HEAD = join(import.meta.dirname, "dev.local.html");
 const SITE_URL = `http://localhost:${SITE_PORT}`;
 const PRODUCT_PORT = Number(process.env.SPECIFY_PORT ?? 3100);
 const PRODUCT_URL = `http://localhost:${PRODUCT_PORT}`;
@@ -41,6 +43,13 @@ function answersOn(port) {
   });
 }
 
+async function readPage(file) {
+  const body = await readFile(file);
+  if (extname(file) !== ".html" || !existsSync(LOCAL_HEAD)) return body;
+  const head = await readFile(LOCAL_HEAD, "utf8");
+  return body.toString().replace("</head>", () => `${head}</head>`);
+}
+
 async function serve(request, response) {
   try {
     const path = decodeURIComponent(new URL(request.url, SITE_URL).pathname);
@@ -48,7 +57,7 @@ async function serve(request, response) {
       join(PUBLIC_DIR, path.endsWith("/") ? `${path}index.html` : path),
     );
     if (!file.startsWith(PUBLIC_DIR + sep)) throw new Error("Outside public/");
-    const body = await readFile(file);
+    const body = await readPage(file);
     response.writeHead(200, {
       "content-type": TYPES[extname(file)] ?? "application/octet-stream",
       "cache-control": "no-store",
