@@ -5,9 +5,10 @@
 }
 
 /*
- * As wide as it can be with the whole window on the first screen. The space
- * taken is the text above the window and a margin below it, and the window is
- * 1.6 times as wide as it is high.
+ * As wide as it can be with the whole window on the first screen, but never
+ * under 720px, where its text would be too small. The space taken is the text
+ * above the window and a margin below it, and the window is 1.6 times as wide
+ * as it is high.
  */
 @media (min-width: 900px) {
   .player {
@@ -72,7 +73,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .pauseButton {
     display: none;
   }

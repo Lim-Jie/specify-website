@@ -1,6 +1,7 @@
 /**
  * The moments of the demo in their order, and how many seconds each one lasts.
- * Change a number and every later moment, and the whole loop, moves with it.
+ * Change a number and every later moment, and the whole loop, moves with it. A
+ * moment that becomes too short for what happens in it stops the build.
  */
 const durations = {
   /** Maya speaks. Her words spread over this time. */

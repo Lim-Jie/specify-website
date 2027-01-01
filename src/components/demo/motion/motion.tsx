@@ -26,6 +26,7 @@ export function MotionStyles() {
 }
 
 function toCss(name: string, { easing, frames }: Track): string {
+  assertInOrder(name, frames);
   const keyframes = frames.map(({ at, easing: toNext, ...look }) => {
     const selector = [at].flat().map(percentage).join(",");
     const style = { ...look, "animation-timing-function": toNext };
@@ -39,6 +40,17 @@ function toCss(name: string, { easing, frames }: Track): string {
     `@keyframes demo-${name}{${keyframes.join("")}}` +
     `[data-motion=${name}]{animation:demo-${name} ${timing}}`
   );
+}
+
+/** Stops the build when a moment became too short for what happens in it. */
+function assertInOrder(name: string, frames: Track["frames"]) {
+  const times = frames.flatMap(({ at }) => at).map(round);
+  const inOrder = times.every((time, i) => i === 0 || time >= times[i - 1]!);
+  if (!inOrder || times.at(-1)! > round(LOOP_LENGTH)) {
+    throw new Error(
+      `A moment in timeline.ts is too short for the track "${name}".`,
+    );
+  }
 }
 
 const round = (value: number) => Number(value.toFixed(3));
