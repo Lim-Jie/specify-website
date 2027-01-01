@@ -1,0 +1,77 @@
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40px;
+  background: #161616;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 40px;
+}
+
+.title {
+  position: absolute;
+  left: 30px;
+  color: #f5f5f5;
+  font-weight: 600;
+}
+
+.title::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4d92ff;
+  animation: blink 1s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.15;
+  }
+}
+
+.status {
+  position: absolute;
+  left: 86px;
+  white-space: pre;
+}
+
+/* Without motion the change is made, so only the last status shows. */
+.passingStatus {
+  composes: status;
+  opacity: 0;
+}
+
+.exit {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  height: 28px;
+  padding: 0 11px 0 29px;
+  border-radius: 9px;
+  background: #272727;
+  color: #f5f5f5;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.exitIcon {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+}
+
+@container stage (width <= 350px) {
+  .advice {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title::before {
+    animation: none;
+  }
+}

@@ -3,33 +3,20 @@
 // starts only what it contains.
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
+import { createRequire } from "node:module";
 import { createConnection } from "node:net";
-import { extname, join, resolve, sep } from "node:path";
+import { join, resolve } from "node:path";
 
-// Change these two to move the landing page or to use another copy of Specify.
+const ROOT = import.meta.dirname;
 const SITE_PORT = Number(process.env.SITE_PORT ?? 3103);
-const SPECIFY_DIR = resolve(
-  import.meta.dirname,
-  process.env.SPECIFY_DIR ?? "../specify",
-);
-
-const PUBLIC_DIR = join(import.meta.dirname, "public");
-// Kept out of git. What it holds goes into the page here, never in public/.
-const LOCAL_HEAD = join(import.meta.dirname, "dev.local.html");
 const SITE_URL = `http://localhost:${SITE_PORT}`;
+const SPECIFY_DIR = resolve(ROOT, process.env.SPECIFY_DIR ?? "../specify");
 const PRODUCT_PORT = Number(process.env.SPECIFY_PORT ?? 3100);
 const PRODUCT_URL = `http://localhost:${PRODUCT_PORT}`;
-const TYPES = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".webp": "image/webp",
-};
+const PRODUCT_SCRIPT = "scripts/dev-all.mjs";
+
+const children = new Set();
+let stopping = false;
 
 function answersOn(port) {
   return new Promise((done) => {
@@ -43,70 +30,66 @@ function answersOn(port) {
   });
 }
 
-async function readPage(file) {
-  const body = await readFile(file);
-  if (extname(file) !== ".html" || !existsSync(LOCAL_HEAD)) return body;
-  const head = await readFile(LOCAL_HEAD, "utf8");
-  return body.toString().replace("</head>", () => `${head}</head>`);
+function stopAll(signal) {
+  for (const child of children) child.kill(signal);
 }
 
-async function serve(request, response) {
-  try {
-    const path = decodeURIComponent(new URL(request.url, SITE_URL).pathname);
-    const file = resolve(
-      join(PUBLIC_DIR, path.endsWith("/") ? `${path}index.html` : path),
-    );
-    if (!file.startsWith(PUBLIC_DIR + sep)) throw new Error("Outside public/");
-    const body = await readPage(file);
-    response.writeHead(200, {
-      "content-type": TYPES[extname(file)] ?? "application/octet-stream",
-      "cache-control": "no-store",
-    });
-    response.end(body);
-  } catch {
-    response.writeHead(404, { "content-type": "text/plain" });
-    response.end("Not found");
-  }
+// When one of the two ends by itself, the other ends with it.
+function start(name, script, args, options) {
+  const child = spawn(process.execPath, [script, ...args], {
+    stdio: "inherit",
+    ...options,
+  });
+  children.add(child);
+  child.on("exit", (code) => {
+    children.delete(child);
+    if (code) process.exitCode = code;
+    if (children.size > 0 && !stopping) {
+      console.log(`${name} stopped.`);
+      stopAll("SIGTERM");
+    }
+  });
 }
 
 function startSite() {
-  return new Promise((done, fail) => {
-    const server = createServer(serve);
-    server.once("error", fail);
-    // This computer only, not the network.
-    server.listen(SITE_PORT, "127.0.0.1", done);
-  });
+  const next = createRequire(import.meta.url).resolve("next/dist/bin/next");
+  const env = { ...process.env };
+  if (process.env.SPECIFY_PORT) env.PRODUCT_URL ??= PRODUCT_URL;
+  // 127.0.0.1 is this computer only, not the network.
+  const args = ["dev", ROOT, "-p", String(SITE_PORT), "-H", "127.0.0.1"];
+  start("The landing page", next, args, { cwd: ROOT, env });
 }
 
-function startProduct() {
-  const child = spawn(process.execPath, ["scripts/dev-all.mjs"], {
-    cwd: SPECIFY_DIR,
-    stdio: "inherit",
-  });
-  // Ctrl+C reaches the product by itself. Wait for it to close its servers.
-  process.on("SIGINT", () => undefined);
-  for (const signal of ["SIGTERM", "SIGHUP"]) {
-    process.on(signal, () => child.kill(signal));
-  }
-  child.on("exit", (code) => {
-    console.log("The landing page stopped too.");
-    process.exit(code ?? 0);
+// Ctrl+C reaches both by itself. Wait for them to close their servers.
+process.on("SIGINT", () => {
+  stopping = true;
+});
+for (const signal of ["SIGTERM", "SIGHUP"]) {
+  process.on(signal, () => {
+    stopping = true;
+    stopAll(signal);
   });
 }
 
 if (await answersOn(SITE_PORT)) {
-  console.log(`Port ${SITE_PORT} is in use. The landing page may already be running.`);
+  console.log(
+    `Port ${SITE_PORT} is in use. The landing page may already be running.`,
+  );
 } else {
-  await startSite();
+  startSite();
 }
 console.log(`Landing page   ${SITE_URL}`);
 
 if (!process.argv.includes("--site-only")) {
   if (await answersOn(PRODUCT_PORT)) {
-    console.log(`Dashboard      ${PRODUCT_URL} (already running, left as it is)`);
-  } else if (existsSync(join(SPECIFY_DIR, "scripts/dev-all.mjs"))) {
-    startProduct();
+    console.log(
+      `Dashboard      ${PRODUCT_URL} (already running, left as it is)`,
+    );
+  } else if (existsSync(join(SPECIFY_DIR, PRODUCT_SCRIPT))) {
+    start("The product", PRODUCT_SCRIPT, [], { cwd: SPECIFY_DIR });
   } else {
-    console.log(`Specify is not in ${SPECIFY_DIR}, so only the landing page runs.`);
+    console.log(
+      `Specify is not in ${SPECIFY_DIR}, so only the landing page runs.`,
+    );
   }
 }

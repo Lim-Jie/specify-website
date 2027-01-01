@@ -1,0 +1,30 @@
+.text {
+  --line-height: 20px;
+}
+
+.line {
+  display: block;
+  height: var(--line-height);
+  white-space: nowrap;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  padding-left: 0.25em;
+  background: #161616;
+  opacity: 0;
+}
+
+.word:first-child {
+  padding-left: 0;
+}
+
+.cursor {
+  position: absolute;
+  top: 3px;
+  left: calc(100% + 2px);
+  width: 2px;
+  height: 14px;
+  background: #7db2ff;
+}

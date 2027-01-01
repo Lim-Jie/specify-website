@@ -1,0 +1,119 @@
+.page {
+  position: absolute;
+  top: var(--thumbnail-top, 0);
+  left: 0;
+  width: 359px;
+  height: 225px;
+  background: #787878;
+  color: #18181b;
+  font-family: var(--font-front-desk);
+  transform: scale(var(--thumbnail-scale, 1));
+  transform-origin: 0 0;
+}
+
+/* Gradients stand for the blurred text, so the page needs no picture file. */
+.blurredPage {
+  --text: #48484a;
+  --faint-text: #67676a;
+  --blue-button: #1f3f70;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--text), var(--text)) 3px 9px / 31px 4px,
+    linear-gradient(var(--blue-button), var(--blue-button)) 283px 5px / 38px
+      11px,
+    linear-gradient(var(--blue-button), var(--blue-button)) 324px 5px / 30px
+      11px,
+    linear-gradient(var(--text), var(--text)) 11px 195px / 36px 4px,
+    linear-gradient(var(--faint-text), var(--faint-text)) 11px 202px / 60px 2px,
+    linear-gradient(var(--text), var(--text)) 11px 211px / 9px 8px,
+    linear-gradient(var(--faint-text), var(--faint-text)) 22px 216px / 28px 2px,
+    linear-gradient(#737375, #737375) 4px 79px / 350px 11px;
+  background-repeat: no-repeat;
+  filter: blur(1.1px);
+}
+
+/* The shortcuts: five columns, each a title and two lines of text. */
+.blurredPage::before {
+  content: "";
+  position: absolute;
+  inset: 29px 0 auto;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 19px,
+    var(--text) 19px 48px,
+    transparent 48px 71px
+  );
+  mask: linear-gradient(
+    #000 3px,
+    transparent 0 7px,
+    #000a 0 9px,
+    transparent 0 12px,
+    #0005 0
+  );
+}
+
+/* The table: the columns in the gradient, the rows in the mask. */
+.blurredPage::after {
+  content: "";
+  position: absolute;
+  inset: 95px 0 auto;
+  height: 93px;
+  background: linear-gradient(
+    90deg,
+    transparent 11px,
+    var(--text) 0 44px,
+    transparent 0 139px,
+    var(--text) 0 155px,
+    transparent 0 196px,
+    var(--text) 0 210px,
+    transparent 0 219px,
+    #4c7360 0 232px,
+    transparent 0 264px,
+    var(--text) 0 301px,
+    transparent 0
+  );
+  mask: repeating-linear-gradient(
+    #000 0 4px,
+    transparent 0 7px,
+    #0009 0 9px,
+    transparent 0 18.6px
+  );
+}
+
+.section {
+  position: absolute;
+  top: var(--thumbnail-section-top, 62.4px);
+  left: 11px;
+  width: 1114px;
+  height: 40px;
+  background: #fff;
+  color: #71717a;
+  font-size: 13px;
+  line-height: 18px;
+  transform: scale(0.3023);
+  transform-origin: 0 0;
+}
+
+.title {
+  display: block;
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.newButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 9px 15px;
+  border-radius: 6px;
+  background: #18181b;
+  box-shadow: 0 0 0 3px #787878;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}

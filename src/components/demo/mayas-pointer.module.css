@@ -1,0 +1,28 @@
+/* The tip of the pointer at rest is on "See the whole change". */
+.place {
+  --pointer-from-x: 330px;
+  --pointer-accept-x: 185px;
+  --pointer-accept-y: 190px;
+  position: absolute;
+  right: 246px;
+  bottom: 221px;
+  opacity: 0;
+}
+
+.pointer {
+  position: absolute;
+  top: -1px;
+  left: -2px;
+  transform-origin: 2px 1px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+}
+
+@container stage (width <= 350px) {
+  .place {
+    --pointer-from-x: 90px;
+    --pointer-accept-x: 69px;
+    --pointer-accept-y: 202px;
+    right: 130px;
+    bottom: 233px;
+  }
+}

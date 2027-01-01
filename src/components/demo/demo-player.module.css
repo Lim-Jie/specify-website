@@ -1,0 +1,83 @@
+.player {
+  position: relative;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/*
+ * As wide as it can be with the whole window on the first screen, but never
+ * under 720px, where its text would be too small. The space taken is the text
+ * above the window and a margin below it, and the window is 1.6 times as wide
+ * as it is high.
+ */
+@media (min-width: 900px) {
+  .player {
+    --space-taken: 268px;
+    --fitting-width: max(720px, (100svh - var(--space-taken)) * 1.6);
+    max-width: min(1100px, var(--fitting-width));
+    /* Whole pixels in both directions, or a dark line shows beside the sheet. */
+    max-width: min(1100px, round(down, var(--fitting-width), 16px));
+  }
+}
+
+/* The same query as the "tall" variant in globals.css, which adds space above. */
+@media (min-width: 900px) and (min-height: 1000px) {
+  .player {
+    --space-taken: 304px;
+  }
+}
+
+.player[data-paused] *,
+.player[data-paused] ::before,
+.player[data-paused] ::after {
+  animation-play-state: paused !important;
+}
+
+.pauseButton {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #52525b;
+}
+
+.pauseButton:hover {
+  background: #dcdce0;
+}
+
+.pauseButton:focus-visible {
+  outline-color: #00598c;
+  outline-offset: -2px;
+}
+
+/* A larger target than the picture of the button. */
+.pauseButton::after {
+  content: "";
+  position: absolute;
+  inset: -5px -8px;
+}
+
+@media (max-width: 640px) {
+  .player {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pauseButton {
+    top: 45px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .pauseButton {
+    display: none;
+  }
+}

@@ -1,0 +1,6 @@
+.next/
+pnpm-lock.yaml
+next-env.d.ts
+LICENSE
+*.LICENSE.txt
+/dev.local.html

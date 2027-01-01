@@ -1,0 +1,163 @@
+/*
+ * The stage is drawn in the real pixels of the product and scaled to the window.
+ * It has four sizes: 1280, 1100, 860 and 350 pixels wide. Its parts ask for the
+ * size with @container stage, so the screen is measured only here.
+ */
+@property --window-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1100px;
+}
+
+/* Arial in the measures of Inter, until the cut of Inter arrives. */
+@font-face {
+  font-family: "Front Desk Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+.window {
+  --stage-width: 1280;
+  --stage-height: 800;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--stage-width) / var(--stage-height);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--color-window-edge),
+    0 18px 50px -12px rgb(0 0 0 / 0.3);
+}
+
+@media (max-width: 1239px), (max-height: 860px) {
+  .window {
+    --stage-width: 1100;
+    --stage-height: 688;
+  }
+}
+
+@media (max-width: 899px) {
+  .window {
+    --stage-width: 860;
+    --stage-height: 640;
+  }
+}
+
+@media (max-width: 640px) {
+  .window {
+    --stage-width: 350;
+    --stage-height: 604;
+    border-radius: 16px;
+  }
+}
+
+.stage {
+  --product-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+    "Front Desk Fallback", sans-serif;
+  --window-width: 100cqw;
+  container: stage / inline-size;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--stage-width) * 1px);
+  height: calc(var(--stage-height) * 1px);
+  transform-origin: 0 0;
+  /* For a browser that cannot divide one length by another. */
+  transform: scale(0.86);
+  transform: scale(
+    tan(atan2(var(--window-width), calc(var(--stage-width) * 1px)))
+  );
+  background: #161616;
+  color: #18181b;
+  color-scheme: light;
+  font: 14px/20px var(--product-font);
+  text-align: start;
+  user-select: none;
+}
+
+.titleBar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 42px;
+  background: #ececee;
+  color: #52525b;
+  font-size: 13px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.windowButtons {
+  position: absolute;
+  top: 15px;
+  left: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cdcdd2;
+  box-shadow:
+    20px 0 #cdcdd2,
+    40px 0 #cdcdd2;
+}
+
+.address {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 440px;
+  margin-left: -220px;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.lock {
+  display: inline;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.viewport {
+  position: absolute;
+  inset: 42px 0 0;
+  overflow: hidden;
+}
+
+.productFrame {
+  position: absolute;
+  inset: 40px 0 0;
+  border: solid #161616;
+  border-width: 0 3px 3px;
+}
+
+.notesButton {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 6px 20px rgb(0 0 0 / 0.16);
+}
+
+@container stage (width <= 350px) {
+  .windowButtons,
+  .lock,
+  .notesButton {
+    display: none;
+  }
+
+  .address {
+    left: 12px;
+    width: 280px;
+    margin: 0;
+  }
+}
