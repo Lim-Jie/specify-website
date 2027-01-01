@@ -13,7 +13,10 @@
 @media (min-width: 900px) {
   .player {
     --space-taken: 278px;
-    max-width: min(1100px, max(720px, (100svh - var(--space-taken)) * 1.6));
+    --fitting-width: max(720px, (100svh - var(--space-taken)) * 1.6);
+    max-width: min(1100px, var(--fitting-width));
+    /* Whole pixels in both directions, or a dark line shows beside the sheet. */
+    max-width: min(1100px, round(down, var(--fitting-width), 16px));
   }
 }
 
