@@ -12,7 +12,7 @@
  */
 @media (min-width: 900px) {
   .player {
-    --space-taken: 278px;
+    --space-taken: 268px;
     --fitting-width: max(720px, (100svh - var(--space-taken)) * 1.6);
     max-width: min(1100px, var(--fitting-width));
     /* Whole pixels in both directions, or a dark line shows beside the sheet. */
@@ -23,7 +23,7 @@
 /* The same query as the "tall" variant in globals.css, which adds space above. */
 @media (min-width: 900px) and (min-height: 1000px) {
   .player {
-    --space-taken: 320px;
+    --space-taken: 304px;
   }
 }
 

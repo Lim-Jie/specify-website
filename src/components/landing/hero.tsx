@@ -1,12 +1,9 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { links } from "@/lib/links";
-import { headlineGrid } from "./headline-grid";
 
 export function Hero() {
   return (
-    <div
-      className={`page-width items-end gap-y-5 pt-1 pb-5 tall:pt-6 tall:pb-9 ${headlineGrid}`}
-    >
+    <div className="page-width grid items-end gap-y-5 pt-1 pb-5 md:grid-cols-[minmax(0,1fr)_360px] md:gap-x-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,408px)] lg:gap-x-10 tall:pt-6 tall:pb-9">
       <h1 className="text-hero">
         The modern collaborative tool for software development.
       </h1>

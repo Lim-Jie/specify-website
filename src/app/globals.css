@@ -69,7 +69,6 @@
   --text-lead: clamp(17px, 1.6vw, 20px);
   --text-step: 21px;
   --text-feature: clamp(22px, 2.3vw, 27px);
-  --text-demo: clamp(27px, 2.2vw, 30px);
   --text-section: clamp(31px, 4.2vw, 48px);
   --text-hero: clamp(35px, 4.2vw, 52px);
   --text-closing: clamp(34px, 5.6vw, 68px);
