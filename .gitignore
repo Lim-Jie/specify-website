@@ -1,8 +1,12 @@
 .DS_Store
 node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
 .env*
+!.env.example
 .vercel/
 .netlify/
 
-# Added to the page by dev.mjs on this computer only
+# Added to every page in development, on this computer only
 /dev.local.html
