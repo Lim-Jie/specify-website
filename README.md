@@ -2,18 +2,30 @@
 
 The landing page for [Specify](https://github.com/Lim-Jie/specify-ai). It is one static page with no build step and no dependencies.
 
-| File          | What it is                                    |
-| ------------- | --------------------------------------------- |
-| `index.html`  | The whole page: text, styles and the demo     |
-| `favicon.svg` | The browser tab icon                          |
+| File                 | What it is                                     |
+| -------------------- | ---------------------------------------------- |
+| `public/index.html`  | The whole page: text, styles and the demo      |
+| `public/favicon.svg` | The browser tab icon                           |
+| `dev.mjs`            | Starts the page and the product on a computer  |
 
 ## Work on it
 
-Open `index.html` in a browser and reload after each change.
+```bash
+pnpm dev        # the landing page and the Specify product
+pnpm dev:site   # the landing page only
+```
+
+| Address                 | What it is                  |
+| ----------------------- | --------------------------- |
+| `http://localhost:3103` | Landing page                |
+| `http://localhost:3100` | Dashboard                   |
+| `http://localhost:3101` | Demo shop                   |
+
+`pnpm dev` expects Specify in `../specify` and runs its `pnpm dev:all`. If the dashboard already runs, it is left as it is. Set `SPECIFY_DIR` to use another folder, or `SITE_PORT` to use another port. Reload the page after each change.
 
 ## Deploy it
 
-Serve this folder as static files. There is no build command, and the output directory is the root of the repository. It deploys on its own, apart from the dashboard and the voice agent.
+Serve the `public` folder as static files. There is no build command. It deploys on its own, apart from the dashboard and the voice agent.
 
 ## Keep it separate
 

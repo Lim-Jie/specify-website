@@ -1,0 +1,13 @@
+{
+  "name": "specify-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "dev:site": "node dev.mjs --site-only"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
